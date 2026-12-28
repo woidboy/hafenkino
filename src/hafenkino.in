@@ -1,0 +1,14 @@
+#!@PYTHON@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import signal
+import sys
+
+VERSION = "@VERSION@"
+
+sys.path.insert(1, "@pkgdatadir@")
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+
+if __name__ == "__main__":
+    from hafenkino.main import main
+    sys.exit(main(VERSION))
