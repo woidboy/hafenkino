@@ -11,12 +11,6 @@ install_data('icons/hicolor/scalable/apps/' + app_id + '.svg',
 install_data('icons/hicolor/symbolic/apps/' + app_id + '-symbolic.svg',
   install_dir: get_option('datadir') / 'icons/hicolor/symbolic/apps')
 
-# A simpler drawing for small sizes, rendered from icons/small-sizes.svg.
-foreach size : ['16x16', '24x24', '32x32']
-  install_data('icons/hicolor' / size / 'apps' / app_id + '.png',
-    install_dir: get_option('datadir') / 'icons/hicolor' / size / 'apps')
-endforeach
-
 desktop_utils = find_program('desktop-file-validate', required: false)
 if desktop_utils.found()
   test('Validate desktop file', desktop_utils, args: [desktop_file])
