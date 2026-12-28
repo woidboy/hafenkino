@@ -175,6 +175,19 @@ class Physics(unittest.TestCase):
         run(s, 3)
         self.assertTrue(s.done)
 
+    def test_tight_turn_ends_when_the_boat_points_west(self):
+        ex = next(e for e in EXERCISES if e.id == "turn")
+        for b in BOATS:
+            for way in (1, -1):
+                s = Simulation(b, ex.build(b), Conditions(current=1), rotations(b)[0][2])
+                s.x, s.y = 0, 0
+                s.psi, s.r = math.radians(270 - 60 * way), 0.15 * way     # still turning briskly
+                while not s.done and s.time < 30:
+                    s.r = 0.15 * way
+                    s.step()
+                self.assertTrue(s.done, (b.id, way))
+                self.assertLess(abs(math.degrees(s.psi) - 270), 10.5)
+
     def test_quay_stops_the_boat(self):
         ex = next(e for e in EXERCISES if e.id == "alongside")
         for b in BOATS:

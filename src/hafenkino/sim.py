@@ -444,7 +444,7 @@ class Simulation:
         g = self.scenario.goal
         # In open areas only the speed through the water counts: nobody can stop a current.
         speed = math.hypot(self.u, self.v) if g.wide else math.hypot(*self.ground_velocity())
-        slow = speed < g.max_speed and abs(self.r) < 0.06
+        slow = g.in_passing or speed < g.max_speed and abs(self.r) < 0.06
         if self.in_position() and slow and not (g.lines_off and self.lines):
             self.hold += dt
             if self.hold >= g.hold:

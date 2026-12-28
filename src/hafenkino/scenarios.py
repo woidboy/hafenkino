@@ -34,6 +34,7 @@ class Goal:
     hold: float = 2.0
     lines_off: bool = False
     wide: bool = False         # an area to reach rather than a berth
+    in_passing: bool = False   # done as soon as the heading is right, still moving or not
 
 
 @dataclass
@@ -156,7 +157,9 @@ def turn(b):
     for x in range(-39, 40, 11):
         obs.append(moored(x, w / 2 + 1.8, 90 if x % 2 else 270))
     return Scenario((-1.2 * L, -0.15 * L, 90), obs, [(x, -w / 2 - 0.5) for x in range(-42, 43, 7)],
-                    Goal((-2.6 * L, -w / 2, 2.6 * L, w / 2), 270, False, 15, 0.35, 1.0, wide=True),
+                    # Slightly larger than the water, so that touching the quay does not block it.
+                    Goal((-46, -w / 2 - 0.5, 46, w / 2 + 0.5), 270, False, 10, hold=0.3,
+                         wide=True, in_passing=True),
                     start_speed=0.6)
 
 
@@ -281,7 +284,7 @@ EXERCISES = [
     Exercise("med", _("Stern-to Mooring"), _("Back into a gap at the town quay"),
              _("Back into the gap, stern to the quay."), med, Conditions(6, 60, 0.3), _tips_med),
     Exercise("turn", _("Tight Turn"), _("Turn round in a narrow channel"),
-             _("Turn the boat round and point it west."), turn, Conditions(4, 0, 0.2), _tips_turn),
+             _("Turn the boat round until it points west."), turn, Conditions(4, 0, 0.2), _tips_turn),
     Exercise("spring", _("Leave on a Spring"), _("Get off the quay against an onshore wind"),
              _("Leave the quay and reach the marked water. Let go of all lines."), spring,
              Conditions(14, 180, 0.3), _tips_spring),
