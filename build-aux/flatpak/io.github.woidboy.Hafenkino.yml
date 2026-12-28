@@ -1,0 +1,18 @@
+id: io.github.woidboy.Hafenkino
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: hafenkino
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+
+modules:
+  - name: hafenkino
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: ../..
