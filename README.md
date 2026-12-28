@@ -66,9 +66,9 @@ flatpak build-bundle --arch=aarch64 --runtime-repo=https://dl.flathub.org/repo/f
   repo hafenkino-aarch64.flatpak io.github.woidboy.Hafenkino
 ```
 
-The GitHub Actions workflow in `.github/workflows/flatpak.yml` builds the aarch64
-bundle for phones on every push, on GitHub's native Arm runner, and uploads it as an
-artifact. It also runs the physics tests.
+The GitHub Actions workflow in `.github/workflows/flatpak.yml` runs the physics tests
+and builds the bundles for phones (aarch64) and PCs (x86_64) on every push, and uploads
+them as artifacts.
 
 ## Develop without Flatpak
 
@@ -103,6 +103,22 @@ print speeds, turning circles and drift for every boat.
 | `src/hafenkino/simpage.py`, `window.py` | Exercise page and start page |
 | `tests/test_physics.py` | Checks that the boats behave as seamanship books say |
 | `build-aux/flatpak/` | Flatpak manifest (GNOME 51 runtime) |
+| `build-aux/release-notes.py` | Turns the release entry in the metainfo file into the text of the GitHub release |
+
+## Making a release
+
+1. Set the new version in `meson.build`.
+2. Add a `<release>` entry with the changes to `data/io.github.woidboy.Hafenkino.metainfo.xml`.
+   It becomes the text of the GitHub release.
+3. Commit, then tag and push:
+
+```sh
+git tag -a v0.2.0 -m "Hafenkino 0.2.0"
+git push origin main v0.2.0
+```
+
+The workflow then builds both bundles and publishes the release. It stops if the tag, the
+version in `meson.build` and the release entry don't match.
 
 ## Adding your own boat
 
