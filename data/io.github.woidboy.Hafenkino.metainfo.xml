@@ -62,4 +62,17 @@
     <color type="primary" scheme_preference="light">#a9cfd8</color>
     <color type="primary" scheme_preference="dark">#16303d</color>
   </branding>
+  <releases>
+    <release version="0.1.0" date="2026-12-28">
+      <description>
+        <p>First release.</p>
+        <ul>
+          <li>Five boats: fin keel, long keel, twin rudder, catamaran and twin-screw motor yacht</li>
+          <li>Seven exercises with tips that adapt to the boat and its propeller</li>
+          <li>Prop walk, prop wash, wind, gusts, current, thrusters and mooring lines</li>
+          <li>Touch and keyboard controls, for phones held upright or sideways</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
 </component>
