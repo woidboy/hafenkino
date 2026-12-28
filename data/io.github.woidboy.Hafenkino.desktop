@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Hafenkino
+GenericName=Boat Handling Trainer
+Comment=Rehearse harbour manoeuvres under engine
+Comment[de]=Hafenmanöver unter Motor üben
+Exec=hafenkino
+Icon=io.github.woidboy.Hafenkino
+Terminal=false
+Type=Application
+Categories=Game;Simulation;GTK;GNOME;
+Keywords=sailing;yacht;catamaran;harbour;docking;mooring;Hafen;Segeln;Anlegen;Hafenmanöver;
+StartupNotify=true
+DBusActivatable=false
+X-Purism-FormFactor=Workstation;Mobile;

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.woidboy.Hafenkino</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Hafenkino</name>
+  <summary>Rehearse harbour manoeuvres under engine</summary>
+  <description>
+    <p>
+      Hafenkino, "harbour cinema", is what German sailors call the show when a
+      docking manoeuvre goes wrong in front of the whole marina. Here you can
+      rehearse without an audience. The boats respond to prop walk, prop wash,
+      rudder, wind and current.
+    </p>
+    <ul>
+      <li>Three single-engine yachts with right- or left-handed propeller</li>
+      <li>A catamaran and a motor yacht with two engines</li>
+      <li>Bow and stern thrusters, mooring lines and springs</li>
+      <li>Exercises for quays, box berths, finger pontoons, stern-to mooring, tight turns and springs</li>
+      <li>Arrows show the forces acting on the boat</li>
+    </ul>
+  </description>
+  <developer id="io.github.woidboy">
+    <name>woidboy</name>
+  </developer>
+  <launchable type="desktop-id">io.github.woidboy.Hafenkino.desktop</launchable>
+  <url type="homepage">https://github.com/woidboy/hafenkino</url>
+  <url type="bugtracker">https://github.com/woidboy/hafenkino/issues</url>
+  <url type="vcs-browser">https://github.com/woidboy/hafenkino</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/woidboy/hafenkino/main/data/screenshots/box.png</image>
+      <caption>Turning into a box berth, with the forces on the boat</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/woidboy/hafenkino/main/data/screenshots/spring.png</image>
+      <caption>Steaming into a spring to swing the stern off the quay</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/woidboy/hafenkino/main/data/screenshots/catamaran.png</image>
+      <caption>Turning a catamaran on the spot with two engines, in wind and current</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/woidboy/hafenkino/main/data/screenshots/start.png</image>
+      <caption>Choosing a boat and an exercise</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">320</display_length>
+  </requires>
+  <recommends>
+    <internet>offline-only</internet>
+  </recommends>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <branding>
+    <color type="primary" scheme_preference="light">#a9cfd8</color>
+    <color type="primary" scheme_preference="dark">#16303d</color>
+  </branding>
+</component>
