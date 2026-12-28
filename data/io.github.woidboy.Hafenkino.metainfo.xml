@@ -63,6 +63,15 @@
     <color type="primary" scheme_preference="dark">#16303d</color>
   </branding>
   <releases>
+    <release version="0.1.1" date="2026-12-28">
+      <description>
+        <p>Fixes after the first release.</p>
+        <ul>
+          <li>Tight Turn ends as soon as the boat points west, even if it is still moving</li>
+          <li>The same icon at every size</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-28">
       <description>
         <p>First release.</p>
