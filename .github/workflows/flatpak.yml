@@ -26,7 +26,7 @@ jobs:
       options: --privileged
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: hafenkino-${{ matrix.arch }}.flatpak
@@ -41,7 +41,7 @@ jobs:
     name: Physics tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 -m unittest discover tests
 
   release:
@@ -56,11 +56,11 @@ jobs:
       GH_REPO: ${{ github.repository }}
       TAG: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Fails if the tag, meson.build and the metainfo file disagree.
       - name: Write the release notes
         run: python3 build-aux/release-notes.py "$TAG" > notes.md
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: hafenkino-*
           path: bundles
