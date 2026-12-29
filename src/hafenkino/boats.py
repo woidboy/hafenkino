@@ -44,7 +44,7 @@ class Boat:
     has_bow: bool = False      # fitted by default
     # Engine sound
     cylinders: int = 3
-    revs: tuple = (850, 3000)  # rpm at idle and at full power
+    revs: tuple = (520, 1520)  # rpm at idle and full power; low, for a deep sound
 
     @property
     def twin(self):
@@ -63,7 +63,7 @@ BOATS = [
          9.5, 2.9, 6500, "sail", 0.6, 1, ((1.0, 1.2), (-0.8, 1.7), (-2.4, 1.7)), 80, 3.2,
          ((-3.5, 0.0),), 2600, 0.55, 0.30, 0.13,
          ((-3.9, 0.0),), 0.65, 0.42, 0.35,
-         9, 4.5, 0.6, 450, cylinders=2, revs=(750, 2600)),
+         9, 4.5, 0.6, 450, cylinders=2, revs=(420, 1280)),
     Boat("twinrudder", _("Twin-rudder cruiser, 40 ft"),
          _("Saildrive between two rudders, so no prop wash to steer with"),
          12.3, 4.2, 9500, "sail", 0.55, 1, ((0.2, 1.9),), 90, 3.7,
@@ -81,7 +81,7 @@ BOATS = [
          11.9, 4.0, 11000, "motor", 0.75, 1, ((-0.5, 0.5),), 110, 4.5,
          ((-4.0, -0.95), (-4.0, 0.95)), 4500, 0.65, 0.14, 0.2,
          ((-4.9, -0.95), (-4.9, 0.95)), 0.20, 0.35, 0.5,
-         23, 11, 0.8, 900, True, cylinders=6, revs=(650, 2500)),
+         23, 11, 0.8, 900, True, cylinders=6, revs=(360, 1080)),
 ]
 BY_ID = {b.id: b for b in BOATS}
 

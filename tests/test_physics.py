@@ -236,7 +236,11 @@ class Sound(unittest.TestCase):
             last = (10 ** 9, 0.0)
             for step in range(STEPS + 1):
                 data = d.cycle(step)
-                loud = math.sqrt(sum(v * v for v in data) / len(data))
+                bass = heard = 0.0
+                for v in list(data) * 2:     # what a phone speaker can play: no deep bass
+                    bass += Diesel.BASS * (v - bass)
+                    heard += (v - bass) ** 2
+                loud = math.sqrt(heard / len(data))
                 self.assertLessEqual(len(data), last[0], (b.id, step))
                 self.assertGreater(loud, last[1], (b.id, step))
                 self.assertLess(max(map(abs, data)), 32767, (b.id, step))

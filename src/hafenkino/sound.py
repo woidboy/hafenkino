@@ -24,23 +24,30 @@ VARIANTS = 3                   # slightly different cycles, so that it does not 
 class Diesel:
     """Sound of one engine as 16-bit samples. Step 0 is neutral, STEPS full power."""
 
-    def __init__(self, cylinders=3, idle=850, full=3000, detune=1.0, seed=1):
+    # Frequency, decay time and strength of the tones in one firing
+    TONES = ((37, 0.072, 0.4), (64, 0.054, 0.7), (100, 0.038, 0.8), (160, 0.029, 1.0),
+             (234, 0.022, 1.1), (328, 0.014, 0.8))
+    BASS = 0.055               # filter that splits off what is below some 200 Hz
+    DULL = 0.07                # how much of the noise is left above some 250 Hz
+
+    def __init__(self, cylinders=3, idle=520, full=1520, detune=1.0, seed=1):
         self.cylinders, self.idle, self.full, self.detune = cylinders, idle, full, detune
         self.rng = random.Random(seed)
-        self.even = [1.0] + [self.rng.uniform(0.78, 0.98) for _ in range(cylinders - 1)]
+        self.even = [1.0] + [self.rng.uniform(0.62, 0.92) for _ in range(cylinders - 1)]
         self.cycles = {}
         self.lock = threading.Lock()
-        # One firing. The middle tones carry it on a phone speaker, which has no bass.
-        tones = ((95, 0.016, 0.5), (190, 0.014, 0.6), (430, 0.012, 0.9),
-                 (870, 0.008, 0.8), (1700, 0.004, 0.5))
+        # One firing: a deep thump, and just enough above it for a phone speaker, which
+        # has no bass. From the slow rhythm of the overtones the ear fills in the rest.
         self.knock = []
-        for i in range(int(0.12 * RATE)):
+        low = 0.0
+        for i in range(int(0.25 * RATE)):
             t = i / RATE
-            v = sum(a * math.exp(-t / d) * math.sin(2 * math.pi * f * t) for f, d, a in tones)
-            v += 0.35 * math.exp(-t / 0.005) * self.rng.uniform(-1, 1)
-            self.knock.append(v * min(1.0, t / 0.001))
-        self.clunk = [6500 * math.exp(-i / RATE / 0.022) * (
-            math.sin(2 * math.pi * 140 * i / RATE) + 0.6 * math.sin(2 * math.pi * 520 * i / RATE))
+            v = sum(a * math.exp(-t / d) * math.sin(2 * math.pi * f * t) for f, d, a in self.TONES)
+            low += self.DULL * (self.rng.uniform(-1, 1) - low)
+            v += 1.2 * math.exp(-t / 0.018) * low
+            self.knock.append(v * min(1.0, t / 0.003))
+        self.clunk = [9000 * math.exp(-i / RATE / 0.030) * (
+            math.sin(2 * math.pi * 75 * i / RATE) + 0.5 * math.sin(2 * math.pi * 240 * i / RATE))
             for i in range(int(0.09 * RATE))]
 
     @staticmethod
@@ -71,14 +78,22 @@ class Diesel:
             for i, v in enumerate(self.knock):
                 out[(at + i) % n] += gain * v
         # The propeller adds a rush of water once the engine is in gear.
-        rush, low = (0.05 + 0.45 * power) if step else 0.0, 0.0
+        rush, low = (0.10 + 0.70 * power) if step else 0.0, 0.0
         for i, v in enumerate(out):
-            low += 0.25 * (self.rng.uniform(-1, 1) - low)
+            low += self.DULL * (self.rng.uniform(-1, 1) - low)
             out[i] = math.tanh(0.55 * v + rush * low)
-        # Knocks and tones add up differently at every speed: set the loudness outright.
-        rms = math.sqrt(sum(v * v for v in out) / n)
-        loud = (0.07 if step == 0 else 0.09 * 3.3 ** power) * 32767 / rms
-        return array("h", (int(max(-32767, min(32767, loud * v))) for v in out))
+        # Thumps and tones add up differently at every speed: set the loudness outright. It is
+        # measured above some 200 Hz, because a phone plays hardly anything below; otherwise
+        # full power could sound quieter than half.
+        bass = 0.0
+        for v in out:                         # one round for the filter to settle
+            bass += self.BASS * (v - bass)
+        heard = 0.0
+        for v in out:
+            bass += self.BASS * (v - bass)
+            heard += (v - bass) ** 2
+        loud = (0.07 if step == 0 else 0.08 * 2.6 ** power) / math.sqrt(heard / n)
+        return array("h", (int(32000 * math.tanh(loud * v)) for v in out))
 
     def prepare(self):
         for variant in range(VARIANTS):
@@ -122,7 +137,11 @@ class Voice:
         if time.monotonic() - self.alive > 0.7:
             data = array("h", bytes(2 * (RATE // 20)))
         else:
-            data = self.diesel.cycle(self.step, self.count)
+            # One firing at a time, so that a new speed is heard at once.
+            d = self.diesel
+            turn, c = divmod(self.count, d.cylinders)
+            data = d.cycle(self.step, turn)
+            data = data[len(data) * c // d.cylinders:len(data) * (c + 1) // d.cylinders]
             self.count += 1
             if self.clunk:
                 self.clunk = False
