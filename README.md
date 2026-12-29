@@ -29,6 +29,8 @@ can rehearse without an audience.
   overheat if you hold them too long
 - **Wind, gusts and current**, suggested for each exercise or set by hand
 - **Mooring lines and springs** that you can steam into
+- **Engine sound** that follows the revs, with a clunk when the gear engages. With two
+  engines, port and starboard come from the left and the right
 - **Force arrows** for thrust, prop walk, rudder, wind and thrusters
 - **Seven exercises**, sized to the chosen boat, with tips that adapt to its propeller:
   open water, alongside, box berth, finger pontoon, stern-to mooring, tight turn and
@@ -45,6 +47,7 @@ can rehearse without an audience.
 | Mooring lines | Tap a highlighted bollard to attach or let go; drag from a cleat to a bollard for a spring | |
 | Map | Drag, pinch | + / - |
 | Exercise | Header bar | P pause, R start over |
+| Engine sound | Menu | M on or off |
 
 The red bar at the stern is the rudder blade. In the round gauge, the black arrow and
 number are the wind and the turquoise ones the current, both in knots.
@@ -72,7 +75,8 @@ them as artifacts.
 
 ## Develop without Flatpak
 
-Requires Python 3, PyGObject, GTK 4 and libadwaita 1.8 or newer. Nothing needs
+Requires Python 3, PyGObject, GTK 4 and libadwaita 1.8 or newer. The engine sound also
+needs GStreamer with its base and good plugins; without them the app is silent. Nothing needs
 compiling, so the app runs straight from the source folder:
 
 ```sh
@@ -100,6 +104,7 @@ print speeds, turning circles and drift for every boat.
 | `src/hafenkino/scenarios.py` | Harbours, goals, tips and suggested wind |
 | `src/hafenkino/mapview.py` | The harbour from above, camera, touch on the map |
 | `src/hafenkino/controls.py` | Lever, wheel, thruster pad, wind and current gauge |
+| `src/hafenkino/sound.py` | Engine sound, made from the shaft speed and played with GStreamer |
 | `src/hafenkino/simpage.py`, `window.py` | Exercise page and start page |
 | `tests/test_physics.py` | Checks that the boats behave as seamanship books say |
 | `build-aux/flatpak/` | Flatpak manifest (GNOME 51 runtime) |

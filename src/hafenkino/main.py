@@ -72,7 +72,7 @@ class App(Adw.Application):
                          (_("Engine, or both engines"), "Up Down"), (_("Port engine"), "w s"),
                          (_("Starboard engine"), "i k"), (_("Neutral"), "n"),
                          (_("Bow thruster"), "a d"), (_("Stern thruster"), "q e"))),
-            (_("Exercise"), ((_("Pause"), "p"), (_("Start over"), "r"), (_("Zoom"), "plus minus"))),
+            (_("Exercise"), ((_("Pause"), "p"), (_("Start over"), "r"), (_("Engine sound"), "m"), (_("Zoom"), "plus minus"))),
             (_("General"), ((_("Keyboard shortcuts"), "<Control>question"), (_("Quit"), "<Control>q"))),
         ):
             sec = Adw.ShortcutsSection.new(title)

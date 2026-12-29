@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from hafenkino.boats import BOATS, BY_ID, rotations            # noqa: E402
 from hafenkino.scenarios import EXERCISES, Scenario            # noqa: E402
 from hafenkino.sim import KN, Conditions, Simulation           # noqa: E402
+from hafenkino.sound import STEPS, Diesel                      # noqa: E402
 
 
 def sim(boat="fin", spin=None, cond=None, **kw):
@@ -225,6 +226,26 @@ class Physics(unittest.TestCase):
             turned = run(s, 45, [0, 0.4] if b.twin else [0.4], -1)
             print(f"{b.id:11} steaming into the spring: stern out {-turned:.0f} deg")
             self.assertLess(turned, -15)
+
+
+
+class Sound(unittest.TestCase):
+    def test_engine_gets_faster_and_louder(self):
+        for b in BOATS:
+            d = Diesel(b.cylinders, *b.revs)
+            last = (10 ** 9, 0.0)
+            for step in range(STEPS + 1):
+                data = d.cycle(step)
+                loud = math.sqrt(sum(v * v for v in data) / len(data))
+                self.assertLessEqual(len(data), last[0], (b.id, step))
+                self.assertGreater(loud, last[1], (b.id, step))
+                self.assertLess(max(map(abs, data)), 32767, (b.id, step))
+                last = len(data), loud
+
+    def test_steps_cover_the_lever(self):
+        self.assertEqual(Diesel.step(0.0, 0), 0)
+        self.assertEqual(Diesel.step(0.28, 1), 1)
+        self.assertEqual(Diesel.step(-1.0, -1), STEPS)
 
 
 if __name__ == "__main__":

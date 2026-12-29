@@ -26,6 +26,7 @@ install_data(
   'hafenkino/setup.py',
   'hafenkino/sim.py',
   'hafenkino/simpage.py',
+  'hafenkino/sound.py',
   'hafenkino/window.py',
   install_dir: pkgdatadir / 'hafenkino',
 )

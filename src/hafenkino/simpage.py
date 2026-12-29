@@ -12,6 +12,7 @@ from .mapview import MapView
 from .setup import (conditions_rows, current_boat, current_rotation, save_conditions,
                     saved_conditions)
 from .sim import KN, RUDDER_MAX, Simulation
+from .sound import EngineSound
 
 FORCE_NAMES = {"thrust": _("Thrust"), "walk": _("Prop walk"), "rudder": _("Rudder"),
                "wind": _("Wind"), "thruster": _("Thruster")}
@@ -33,6 +34,7 @@ class SimPage(Adw.NavigationPage):
         cond = copy.copy(exercise.conditions) if own else saved_conditions(settings)
         self.sim = Simulation(boat, exercise.build(boat), cond, self.spins,
                               settings.thruster(boat, "bow"), settings.thruster(boat, "stern"))
+        self.sound = EngineSound(boat, settings["sound"])
         self.map = MapView(self.sim, settings["forces"], settings["heading_up"])
         self.map.connect("ticked", self._ticked)
         self.map.connect("view-moved", lambda _m, moved: self.recenter.set_visible(moved))
@@ -58,6 +60,7 @@ class SimPage(Adw.NavigationPage):
         keys.connect("key-released", self._key, False)
         self.add_controller(keys)
         self.connect("hiding", lambda *_a: self._set_paused(True))
+        self.connect("hidden", lambda *_a: self.sound.close())
         self._refresh()
 
     # --- Building -----------------------------------------------------------
@@ -79,6 +82,9 @@ class SimPage(Adw.NavigationPage):
         add("recenter", self.map.recenter)
         add("forces", self._set_forces, self.settings["forces"])
         add("heading-up", self._set_heading_up, self.settings["heading_up"])
+        add("sound", self._set_sound, self.settings["sound"] and self.sound.available)
+        group.lookup_action("sound").set_enabled(self.sound.available)
+        self.actions = group
         self.insert_action_group("sim", group)
 
     def _header(self):
@@ -92,6 +98,7 @@ class SimPage(Adw.NavigationPage):
         a.append(_("Wind and Current"), "sim.conditions")
         b.append(_("Show Forces"), "sim.forces")
         b.append(_("Turn Map With Boat"), "sim.heading-up")
+        b.append(_("Engine Sound"), "sim.sound")
         c.append(_("Keyboard Shortcuts"), "app.shortcuts")
         for m in (a, b, c):
             menu.append_section(None, m)
@@ -250,6 +257,8 @@ class SimPage(Adw.NavigationPage):
                 lv.set_value(0)
         elif name in ("plus", "minus", "equal", "kp_add", "kp_subtract"):
             self.map.zoom_by(0.83 if "minus" in name or "sub" in name else 1.2)
+        elif name == "m":
+            self.actions.activate_action("sound", None)
         elif name == "p":
             self._set_paused(not self.map.paused)
         elif name == "r":
@@ -274,12 +283,18 @@ class SimPage(Adw.NavigationPage):
         if not on:
             self.result.set_visible(False)
         self.map.paused = on
+        if on:
+            self.sound.pause()
         self.pause.set_icon_name("media-playback-start-symbolic" if on else "media-playback-pause-symbolic")
         self.pause.set_tooltip_text(_("Continue") if on else _("Pause"))
 
     def _set_forces(self, on):
         self.settings["forces"] = self.map.forces = on
         self._draw_legend()
+
+    def _set_sound(self, on):
+        self.settings["sound"] = on
+        self.sound.set_on(on)
 
     def _set_heading_up(self, on):
         self.settings["heading_up"] = self.map.heading_up = on
@@ -314,6 +329,7 @@ class SimPage(Adw.NavigationPage):
 
     def _ticked(self, _m):
         s = self.sim
+        self.sound.update(s.engines)
         self._refresh()
         shown = s.rudder / RUDDER_MAX
         if abs(shown - self.wheel.actual) > 0.004:

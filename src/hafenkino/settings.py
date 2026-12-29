@@ -8,7 +8,7 @@ DEFAULTS = {
     "boat": "fin", "spin_single": "right", "spin_twin": "outward",
     "own_conditions": True, "wind": 8.0, "wind_from": 270.0, "gusts": 0.3,
     "current": 0.0, "current_to": 90.0,
-    "forces": True, "heading_up": False,
+    "forces": True, "heading_up": False, "sound": True,
 }
 
 
