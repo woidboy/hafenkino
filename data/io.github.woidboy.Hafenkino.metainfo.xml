@@ -63,6 +63,14 @@
     <color type="primary" scheme_preference="dark">#16303d</color>
   </branding>
   <releases>
+    <release version="0.2.3" date="2026-12-29">
+      <description>
+        <p>The engine now sounds much deeper, like a proper boat diesel.</p>
+        <ul>
+          <li>A speaker button on the map and a switch on the start page turn the sound off</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.2" date="2026-12-29">
       <description>
         <p>In the icon, the boat now lies with its fenders against the quay.</p>
