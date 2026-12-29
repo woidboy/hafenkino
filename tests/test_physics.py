@@ -66,6 +66,22 @@ class Physics(unittest.TestCase):
         s.r = 0
         self.assertLess(run(s, 10, None, 1), -10)   # stern goes to starboard
 
+    def test_rudder_beats_prop_walk_astern(self):
+        def takeover(boat):
+            """Speed in knots at which the stern starts to follow the wheel, and seconds."""
+            s = sim(boat, (1,))
+            s.wheel, s.engines[0].lever = 1, -0.5
+            run(s, 3)
+            self.assertGreater(s.r, 0)           # first the prop walk wins
+            while s.r > 0 and s.time < 60:
+                s.step()
+            return -s.u / KN, s.time
+        for b, limit in (("fin", 2.0), ("long", 2.5)):
+            kn, sec = takeover(b)
+            print(f"{b:11} astern against the prop walk: rudder takes over at {kn:.1f} kn, {sec:.0f} s")
+            self.assertTrue(1.0 < kn < limit, kn)
+        self.assertGreater(takeover("long")[1], takeover("fin")[1])
+
     def test_turning_circle(self):
         for b in BOATS:
             s = sim(b.id)

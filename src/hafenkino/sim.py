@@ -15,6 +15,7 @@ RHO, RHO_AIR = 1025.0, 1.225
 KN = 0.514444
 RUDDER_MAX = math.radians(35)
 DT = 1 / 60
+WALK_FADE = 0.6             # m/s of sternway that halves the prop walk
 
 
 @dataclass
@@ -262,7 +263,10 @@ class Simulation:
             X += T
             N -= py * T
             # A right-handed prop pushes the stern to port astern, a little to starboard ahead.
-            side = spin * T * (b.walk * 0.2 if n > 0 else b.walk) / (1 + (u / 2.0) ** 2)
+            # It is a standstill effect: as the boat gathers sternway it fades and the rudder
+            # takes over, at about 2 knots in a fin-keeler.
+            fade = WALK_FADE if n < 0 and u < 0 else 2.0
+            side = spin * T * (b.walk * 0.2 if n > 0 else b.walk) / (1 + (u / fade) ** 2)
             Y += side
             N += px * side
             forces.append(("thrust", px, py, T, 0.0))
