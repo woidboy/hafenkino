@@ -98,7 +98,6 @@ class SimPage(Adw.NavigationPage):
         a.append(_("Wind and Current"), "sim.conditions")
         b.append(_("Show Forces"), "sim.forces")
         b.append(_("Turn Map With Boat"), "sim.heading-up")
-        b.append(_("Engine Sound"), "sim.sound")
         c.append(_("Keyboard Shortcuts"), "app.shortcuts")
         for m in (a, b, c):
             menu.append_section(None, m)
@@ -128,6 +127,11 @@ class SimPage(Adw.NavigationPage):
         self.wind.set_margin_end(10)
         self.wind.add_css_class("gauge")
         over.add_overlay(self.wind)
+        self.speaker = Gtk.Button(halign=Gtk.Align.END, valign=Gtk.Align.START, margin_top=98,
+                                  margin_end=28, css_classes=["osd", "circular"],
+                                  action_name="sim.sound", visible=self.sound.available)
+        over.add_overlay(self.speaker)
+        self._show_sound(self.settings["sound"])
         self.legend = Gtk.Label(halign=Gtk.Align.START, valign=Gtk.Align.END, xalign=0, wrap=True,
                                 css_classes=["readout", "legend", "caption"], can_target=False)
         over.add_overlay(self.legend)
@@ -295,6 +299,11 @@ class SimPage(Adw.NavigationPage):
     def _set_sound(self, on):
         self.settings["sound"] = on
         self.sound.set_on(on)
+        self._show_sound(on)
+
+    def _show_sound(self, on):
+        self.speaker.set_icon_name("audio-volume-high-symbolic" if on else "audio-volume-muted-symbolic")
+        self.speaker.set_tooltip_text(_("Turn Engine Sound Off") if on else _("Turn Engine Sound On"))
 
     def _set_heading_up(self, on):
         self.settings["heading_up"] = self.map.heading_up = on

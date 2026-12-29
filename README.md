@@ -47,7 +47,7 @@ can rehearse without an audience.
 | Mooring lines | Tap a highlighted bollard to attach or let go; drag from a cleat to a bollard for a spring | |
 | Map | Drag, pinch | + / - |
 | Exercise | Header bar | P pause, R start over |
-| Engine sound | Menu | M on or off |
+| Engine sound | Speaker button on the map, or the switch on the start page | M on or off |
 
 The red bar at the stern is the rudder blade. In the round gauge, the black arrow and
 number are the wind and the turquoise ones the current, both in knots.

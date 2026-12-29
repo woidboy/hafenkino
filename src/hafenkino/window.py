@@ -99,6 +99,12 @@ class Window(Adw.ApplicationWindow):
             self.rows[ex.id] = result
         page.add(group)
 
+        # Sound
+        sg = Adw.PreferencesGroup()
+        self.sound_row = Adw.SwitchRow(title=_("Engine Sound"), active=st["sound"])
+        self.sound_row.connect("notify::active", lambda r, _p: st.__setitem__("sound", r.get_active()))
+        sg.add(self.sound_row)
+
         # Conditions
         cond = saved_conditions(st)
         cg = Adw.PreferencesGroup(title=_("Wind and Current"))
@@ -116,6 +122,7 @@ class Window(Adw.ApplicationWindow):
         for r in rows:
             r.set_visible(not own.get_active())
         page.add(cg)
+        page.add(sg)
 
         self._loading = False
         self._boat_changed()
@@ -154,6 +161,7 @@ class Window(Adw.ApplicationWindow):
         self.prop_hint.set_title(hint)
 
     def _show_results(self):
+        self.sound_row.set_active(self.settings["sound"])     # may have changed during the exercise
         boat = current_boat(self.settings)
         for eid, label in self.rows.items():
             best = self.settings.best(eid, boat.id)
