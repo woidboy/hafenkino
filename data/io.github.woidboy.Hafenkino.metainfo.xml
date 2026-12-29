@@ -18,7 +18,7 @@
       <li>A catamaran and a motor yacht with two engines</li>
       <li>Bow and stern thrusters, mooring lines and springs</li>
       <li>Exercises for quays, box berths, finger pontoons, stern-to mooring, tight turns and springs</li>
-      <li>Arrows show the forces acting on the boat</li>
+      <li>Arrows show the forces acting on the boat, and the engine sound tells you the power</li>
     </ul>
   </description>
   <developer id="io.github.woidboy">
@@ -63,6 +63,16 @@
     <color type="primary" scheme_preference="dark">#16303d</color>
   </branding>
   <releases>
+    <release version="0.2.0" date="2026-12-29">
+      <description>
+        <p>Engine sound.</p>
+        <ul>
+          <li>You can hear how hard the engine works: pitch and loudness follow the revs, and the gear engages with a clunk</li>
+          <li>With two engines, port and starboard come from the left and the right</li>
+          <li>Switch it off in the exercise menu or with the M key</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.3" date="2026-12-29">
       <description>
         <p>Better steering astern.</p>
