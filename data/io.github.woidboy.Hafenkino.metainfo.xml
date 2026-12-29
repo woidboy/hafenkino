@@ -63,6 +63,16 @@
     <color type="primary" scheme_preference="dark">#16303d</color>
   </branding>
   <releases>
+    <release version="0.1.3" date="2026-12-29">
+      <description>
+        <p>Better steering astern.</p>
+        <ul>
+          <li>Prop walk fades as the boat gathers sternway, so the rudder takes over at about 2 knots</li>
+          <li>Rudders have a more realistic size, which helps most when going astern</li>
+          <li>New tip on steering astern in Open Water</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-12-29">
       <description>
         <p>The logo in the About dialog now looks the same as everywhere else.</p>
