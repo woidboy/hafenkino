@@ -63,6 +63,15 @@
     <color type="primary" scheme_preference="dark">#16303d</color>
   </branding>
   <releases>
+    <release version="0.2.4" date="2026-12-30">
+      <description>
+        <p>The boats are much easier to steer astern, above all just after setting off.</p>
+        <ul>
+          <li>Much weaker prop walk, so the rudder takes over sooner</li>
+          <li>More push from the engine at low revs</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.3" date="2026-12-29">
       <description>
         <p>The engine now sounds much deeper, like a proper boat diesel.</p>
