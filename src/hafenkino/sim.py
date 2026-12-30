@@ -15,7 +15,7 @@ RHO, RHO_AIR = 1025.0, 1.225
 KN = 0.514444
 RUDDER_MAX = math.radians(35)
 DT = 1 / 60
-WALK_FADE = 0.6             # m/s of sternway that halves the prop walk
+WALK_FADE = 0.45            # m/s of sternway that halves the prop walk
 
 
 @dataclass
@@ -51,7 +51,9 @@ def foil(area, vc, vn, reverse=1.0):
         stall, slope = 0.30, 3.4 * reverse
     # Attached flow up to the stall, then blend to a flat plate.
     attached = slope * min(s, stall)
-    plate = 1.15 * s
+    # A rudder in reversed flow is stalled nearly all the time, yet keeps pushing like a
+    # tilted plate, which peaks earlier than its angle suggests.
+    plate = 1.15 * s if vc >= 0 else 1.15 * s * (2 - s)
     t = clamp((s - stall) / 0.35, 0, 1)
     cn = attached * (1 - t) + plate * t
     return -math.copysign(0.5 * RHO * area * cn * sq, vn)
@@ -59,7 +61,9 @@ def foil(area, vc, vn, reverse=1.0):
 
 class Engine:
     """Lever -> gearbox -> shaft speed. n runs from -1 to 1."""
-    IDLE = 0.28
+    # Tick-over as a share of the revs reached at full lever. A propeller holds the engine
+    # back when the boat is slow, so this is more than the rev counter alone suggests.
+    IDLE = 0.35
 
     def __init__(self):
         self.lever = 0.0
@@ -117,14 +121,14 @@ class Simulation:
         m, L = boat.mass, boat.length
         self.mu = m * 1.06
         self.mv = m * (1.55 if boat.keels[0][1] > 0.8 else 1.4)
-        k = (0.33 if boat.style == "cat" else 0.27) * L
-        self.iz = m * k * k * 1.4
+        k = (0.30 if boat.style == "cat" else 0.25) * L
+        self.iz = m * k * k * 1.25
         # Strips for cross-flow drag of the hull body.
         n = 9
         self.strips = []
         for i in range(n):
             f = (i + 0.5) / n * 2 - 1
-            area = boat.canoe_draft * (1 - f ** 4) * L / n * (1 + 0.7 * (boat.hulls - 1))
+            area = boat.canoe_draft * (1 - f ** 2) * 1.2 * L / n * (1 + 0.7 * (boat.hulls - 1))
             self.strips.append((f * L / 2, 0.5 * RHO * 0.9 * area))
         self.reset()
 
@@ -264,7 +268,7 @@ class Simulation:
             N -= py * T
             # A right-handed prop pushes the stern to port astern, a little to starboard ahead.
             # It is a standstill effect: as the boat gathers sternway it fades and the rudder
-            # takes over, at about 2 knots in a fin-keeler.
+            # takes over, just above 1 knot in a fin-keeler.
             fade = WALK_FADE if n < 0 and u < 0 else 2.0
             side = spin * T * (b.walk * 0.2 if n > 0 else b.walk) / (1 + (u / fade) ** 2)
             Y += side

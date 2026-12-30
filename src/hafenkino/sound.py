@@ -17,6 +17,7 @@ import time
 from array import array
 
 RATE = 22050
+IDLE = 0.35                    # shaft speed when idling in gear, as in sim.Engine
 STEPS = 28                     # speed steps between idling in gear and full power
 VARIANTS = 3                   # slightly different cycles, so that it does not buzz
 
@@ -55,7 +56,7 @@ class Diesel:
         """Speed step for a shaft speed n (-1 to 1)."""
         if not gear:
             return 0
-        return 1 + round(max(0.0, min(1.0, (abs(n) - 0.28) / 0.72)) * (STEPS - 1))
+        return 1 + round(max(0.0, min(1.0, (abs(n) - IDLE) / (1 - IDLE))) * (STEPS - 1))
 
     def rpm(self, step):
         return self.idle + (self.full - self.idle) * max(0, step - 1) / (STEPS - 1)

@@ -204,7 +204,7 @@ def _tips_free(b, hand):
         out.append(_("With the boat stopped, turn the wheel hard over and give a short burst ahead. The wash on the rudder kicks the stern round."))
     else:
         out.append(_("A burst ahead does not kick the stern here: the wash passes between the rudders. This boat has to be moving before it steers."))
-    out.append(_("Going astern, wait for about 2 knots, then the rudder takes over. Half wheel does most of the work and slows the boat less than hard over. In neutral there is no prop walk at all."))
+    out.append(_("Going astern, the rudder takes over at 1 to 1.5 knots. Half wheel does most of the work and slows the boat less than hard over. In neutral there is no prop walk at all."))
     return out
 
 

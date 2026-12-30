@@ -11,7 +11,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from hafenkino.boats import BOATS, BY_ID, rotations            # noqa: E402
 from hafenkino.scenarios import EXERCISES, Scenario            # noqa: E402
-from hafenkino.sim import KN, Conditions, Simulation           # noqa: E402
+from hafenkino.sim import KN, Conditions, Engine, Simulation           # noqa: E402
 from hafenkino.sound import STEPS, Diesel                      # noqa: E402
 
 
@@ -77,11 +77,19 @@ class Physics(unittest.TestCase):
             while s.r > 0 and s.time < 60:
                 s.step()
             return -s.u / KN, s.time
-        for b, limit in (("fin", 2.0), ("long", 2.5)):
+        for b, limit in (("fin", 1.5), ("long", 1.8)):
             kn, sec = takeover(b)
             print(f"{b:11} astern against the prop walk: rudder takes over at {kn:.1f} kn, {sec:.0f} s")
             self.assertTrue(1.0 < kn < limit, kn)
         self.assertGreater(takeover("long")[1], takeover("fin")[1])
+
+    def test_steers_astern_soon_after_starting(self):
+        """From rest, half astern, wheel against the prop walk: turned after 20 s."""
+        for b, least in (("fin", 30), ("twinrudder", 25), ("motor", 30), ("cat", 18)):
+            s = sim(b, None if BY_ID[b].twin else (1,))
+            turned = -run(s, 20, [-0.5] * 2, 1)
+            print(f"{b:11} astern from rest, 20 s: turned {turned:.0f} deg")
+            self.assertGreater(turned, least)
 
     def test_turning_circle(self):
         for b in BOATS:
@@ -248,7 +256,7 @@ class Sound(unittest.TestCase):
 
     def test_steps_cover_the_lever(self):
         self.assertEqual(Diesel.step(0.0, 0), 0)
-        self.assertEqual(Diesel.step(0.28, 1), 1)
+        self.assertEqual(Diesel.step(Engine.IDLE, 1), 1)
         self.assertEqual(Diesel.step(-1.0, -1), STEPS)
 
 
